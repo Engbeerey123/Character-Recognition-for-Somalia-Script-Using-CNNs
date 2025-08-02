@@ -1,0 +1,5 @@
+flask
+tensorflow
+paddleocr
+opencv-python
+numpy

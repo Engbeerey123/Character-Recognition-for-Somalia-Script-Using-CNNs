@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Somali OCR</title>
+  <script>
+    async function recognizeText(event) {
+      event.preventDefault();
+      const formData = new FormData(document.getElementById('ocrForm'));
+      try {
+        const res = await fetch('/predict', { method: 'POST', body: formData });
+        const data = await res.json();
+        console.log("Server Response:", data);
+        document.getElementById('result').innerText = data.recognized_text;
+      } catch (e) {
+        document.getElementById('result').innerText = "❌ Fetch Error: " + e;
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>Upload Somali Text Image</h2>
+  <form id="ocrForm" onsubmit="recognizeText(event)" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Recognize</button>
+  </form>
+
+  <h3>Recognized Text:</h3>
+  <div id="result" style="border:1px solid #ccc; min-height:50px; padding:10px;"></div>
+</body>
+</html>
